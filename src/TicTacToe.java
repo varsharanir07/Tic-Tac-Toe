@@ -1,18 +1,46 @@
+import java.util.Random;
+
 public class TicTacToe {
+
+    static char userSymbol;
+    static char computerSymbol;
+    static boolean isUserTurn;
 
     public static void main(String[] args) {
 
-        // Step 1: Create 3x3 board
         char[][] board = new char[3][3];
 
-        // Step 2: Initialize board with '-'
         initializeBoard(board);
-
-        // Step 3: Display board
         printBoard(board);
+
+        toss();   // UC2 logic
     }
 
-    // Method to initialize board
+    // UC2: Toss Method
+    public static void toss() {
+        Random rand = new Random();
+
+        // 0 → User, 1 → Computer
+        int tossResult = rand.nextInt(2);
+
+        if (tossResult == 0) {
+            isUserTurn = true;
+            userSymbol = 'X';
+            computerSymbol = 'O';
+
+            System.out.println("User won the toss!");
+            System.out.println("User plays first with symbol X");
+        } else {
+            isUserTurn = false;
+            userSymbol = 'O';
+            computerSymbol = 'X';
+
+            System.out.println("Computer won the toss!");
+            System.out.println("Computer plays first with symbol X");
+        }
+    }
+
+    // UC1 methods (keep these)
     public static void initializeBoard(char[][] board) {
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
@@ -21,7 +49,6 @@ public class TicTacToe {
         }
     }
 
-    // Method to print board
     public static void printBoard(char[][] board) {
         System.out.println("Tic-Tac-Toe Board:");
 
@@ -29,7 +56,7 @@ public class TicTacToe {
             for (int j = 0; j < 3; j++) {
                 System.out.print(board[i][j] + " ");
             }
-            System.out.println(); // Move to next line
+            System.out.println();
         }
     }
 }
