@@ -1,24 +1,19 @@
 
-
 public class TicTacToe {
 
-    // Method to validate the user's move
-    public static boolean validateMove(char[][] board, int row, int col) {
+    // UC6: Method to place a move on the board
+    public static void placeMove(char[][] board, int row, int col, char symbol) {
+        board[row][col] = symbol;
+    }
 
-        // Check if row and column are within bounds (0–2)
-        if (row < 0 || row > 2 || col < 0 || col > 2) {
-            System.out.println("Invalid move! Row and column must be between 0 and 2.");
-            return false;
+    // Utility method to print the board (for testing)
+    public static void printBoard(char[][] board) {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                System.out.print(board[i][j] + " ");
+            }
+            System.out.println();
         }
-
-        // Check if the selected cell is empty
-        if (board[row][col] != '-') {
-            System.out.println("Invalid move! Cell is already occupied.");
-            return false;
-        }
-
-        // If all checks pass
-        return true;
     }
 
     // Example usage
@@ -31,13 +26,13 @@ public class TicTacToe {
         };
 
         int row = 1;
-        int col = 1;
+        int col = 2;
+        char symbol = 'X';
 
-        if (validateMove(board, row, col)) {
-            System.out.println("Move accepted!");
-            board[row][col] = 'X';
-        } else {
-            System.out.println("Move rejected!");
-        }
+        // Assume move is already validated (UC5)
+        placeMove(board, row, col, symbol);
+
+        System.out.println("Board after move:");
+        printBoard(board);
     }
 }
