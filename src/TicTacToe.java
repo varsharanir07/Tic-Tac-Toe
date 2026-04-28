@@ -1,12 +1,46 @@
 
+import java.util.Random;
+
 public class TicTacToe {
 
-    // UC6: Method to place a move on the board
+    // UC5: Validate move
+    public static boolean validateMove(char[][] board, int row, int col) {
+        return (row >= 0 && row < 3 && col >= 0 && col < 3 && board[row][col] == '-');
+    }
+
+    // UC6: Place move
     public static void placeMove(char[][] board, int row, int col, char symbol) {
         board[row][col] = symbol;
     }
 
-    // Utility method to print the board (for testing)
+    // UC4: Convert slot (1–9) to row & column
+    public static int[] getRowColFromSlot(int slot) {
+        int row = (slot - 1) / 3;
+        int col = (slot - 1) % 3;
+        return new int[]{row, col};
+    }
+
+    // UC7: Computer makes a random move
+    public static void computerMove(char[][] board, char symbol) {
+        Random rand = new Random();
+        boolean movePlaced = false;
+
+        while (!movePlaced) {
+            int slot = rand.nextInt(9) + 1; // generates 1–9
+
+            int[] position = getRowColFromSlot(slot);
+            int row = position[0];
+            int col = position[1];
+
+            if (validateMove(board, row, col)) {
+                placeMove(board, row, col, symbol);
+                movePlaced = true;
+                System.out.println("Computer placed at slot: " + slot);
+            }
+        }
+    }
+
+    // Print board (for testing)
     public static void printBoard(char[][] board) {
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
@@ -25,14 +59,9 @@ public class TicTacToe {
                 {'-', '-', '-'}
         };
 
-        int row = 1;
-        int col = 2;
-        char symbol = 'X';
+        computerMove(board, 'O');
 
-        // Assume move is already validated (UC5)
-        placeMove(board, row, col, symbol);
-
-        System.out.println("Board after move:");
+        System.out.println("Board after computer move:");
         printBoard(board);
     }
 }
