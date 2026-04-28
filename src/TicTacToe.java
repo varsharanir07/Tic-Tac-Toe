@@ -1,28 +1,43 @@
 
 
-import java.util.Scanner;
+public class TicTacToe {
 
-    public class TicTacToe {
+    // Method to validate the user's move
+    public static boolean validateMove(char[][] board, int row, int col) {
 
-        // Method to convert slot → row & column
-        public static int[] convertSlot(int slot) {
-
-            int row = (slot - 1) / 3;
-            int col = (slot - 1) % 3;
-
-            return new int[]{row, col};
+        // Check if row and column are within bounds (0–2)
+        if (row < 0 || row > 2 || col < 0 || col > 2) {
+            System.out.println("Invalid move! Row and column must be between 0 and 2.");
+            return false;
         }
 
-        public static void main(String[] args) {
+        // Check if the selected cell is empty
+        if (board[row][col] != '-') {
+            System.out.println("Invalid move! Cell is already occupied.");
+            return false;
+        }
 
-            Scanner sc = new Scanner(System.in);
+        // If all checks pass
+        return true;
+    }
 
-            System.out.print("Enter slot number (1-9): ");
-            int slot = sc.nextInt();
+    // Example usage
+    public static void main(String[] args) {
 
-            int[] position = convertSlot(slot);
+        char[][] board = {
+                {'-', '-', '-'},
+                {'-', '-', '-'},
+                {'-', '-', '-'}
+        };
 
-            System.out.println("Row: " + position[0]);
-            System.out.println("Column: " + position[1]);
+        int row = 1;
+        int col = 1;
+
+        if (validateMove(board, row, col)) {
+            System.out.println("Move accepted!");
+            board[row][col] = 'X';
+        } else {
+            System.out.println("Move rejected!");
         }
     }
+}
